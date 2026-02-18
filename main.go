@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"math/rand"
-	"slices"
 	"sync"
 	"time"
 )
@@ -32,7 +31,13 @@ func maximum(data []int) int {
 		fmt.Println("Invalid slice size")
 		return 0
 	}
-	return slices.Max(data)
+	max := data[0]
+	for i := 1; i < len(data); i++ {
+		if data[i] > max {
+			max = data[i]
+		}
+	}
+	return max
 }
 
 // maxChunks returns the maximum number of elements in a chunks.
@@ -55,11 +60,11 @@ func maxChunks(data []int) int {
 		go func(i int, slice []int) {
 			defer wg.Done()
 
-			maxData[i] = slices.Max(slice)
+			maxData[i] = maximum(slice)
 		}(i, data[start:finish])
 	}
 	wg.Wait()
-	return slices.Max(maxData)
+	return maximum(maxData)
 }
 
 func main() {
